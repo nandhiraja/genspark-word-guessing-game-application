@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Diagnostics.Contracts;
 using WordGuessingApplication.Repositories;
 using WordGuessingApplication.Services;
@@ -27,8 +27,14 @@ namespace WordGuessingApplication
                     string userPref = Console.ReadLine()??"";
                     if(userPref=="1")
                    {
-                       _totalMatch++;
-                        int score = game.StartGame();
+                        int maxAttempts = 6;
+                        Console.WriteLine("Select Difficulty :\n1.Easy [ 6 Attempts ]\n2.Normal [ 4 Attempts ] \n3.Hard [ 3 Attempts ]");
+                        string diffOpt = Console.ReadLine() ?? "";
+                        if (diffOpt == "2") maxAttempts = 4;
+                        else if (diffOpt == "3") maxAttempts = 3;
+
+                        _totalMatch++;
+                         int score = game.StartGame(maxAttempts);
                         if (score != 0)
                         {
                             win+=1;
@@ -38,7 +44,6 @@ namespace WordGuessingApplication
                             loss +=1;
                         }
                         _totalScore+=score;
-
                    }
                     else if (userPref == "2")
                     {
@@ -52,7 +57,7 @@ namespace WordGuessingApplication
 
                 }
              
-
+            Console.ForegroundColor = ConsoleColor.Magenta;
             Console.WriteLine("------------------ Match Over Summary--------------------\n");
             Console.WriteLine("Your Report: ");
             Console.WriteLine($"Toal Matchs : {_totalMatch}");
@@ -60,6 +65,7 @@ namespace WordGuessingApplication
             Console.WriteLine($"Loss        : {loss}");
             Console.WriteLine($"Total score : {_totalScore} ");
             Console.WriteLine("\n------------------ ----------------- -------------------\n");
+            Console.ResetColor();
 
 
             
