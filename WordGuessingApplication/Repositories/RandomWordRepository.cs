@@ -1,32 +1,112 @@
+using Npgsql;
+using WordGuessingApplication.Exceptions;
+using WordGuessingApplication.Models;
+{
+    
+}
 namespace WordGuessingApplication
+
 {
     internal class RandomWordRepository
     {
-        List<string> _randomWords = new List<string>{"APPLE","MANGO"};
-        Random _random = new Random();
-        public void AddWord(string word)
+        private string _ConnectionString;
+
+        public RandomWordRepository()
         {
-            if(word.Length == 5)
+            _ConnectionString ="Host=localhost;Port=5432;Database=wordGameDb;Username=nandhiraja;Password=";
+
+        }
+        public void AddWord(Word word)
+        {
+            
+            string insertWordString = "INSERT INTO random_words VALUE (@word) ";
+            using var connection  =  new NpgsqlConnection(_ConnectionString);
+            NpgsqlCommand command  =  new NpgsqlCommand(insertWordString,connection);
+            try
             {
-                _randomWords.Add(word);
+                connection.Open();
+                command.Parameters.AddWithValue("@word",word);
+                int rowsAffected = command.ExecuteNonQuery();
+                if (rowsAffected > 0)
+                {
+                    Console.WriteLine("DB message : Word insert successfully");
+                }
+                
             }
-            else
+            catch(Exception)
             {
-                Console.WriteLine("Sorry no of letters in word is not equal 5 , so can't add word");
+                throw;
+            }
+
+        }
+
+        public List<Word> GetWords()
+        {   
+            string getWordString = "SELECT * FROM  random_words ";
+            using var connection  =  new NpgsqlConnection(_ConnectionString);
+            NpgsqlCommand command  =  new NpgsqlCommand(getWordString,connection);
+            try
+            {
+                connection.Open();
+                NpgsqlDataReader reader = command.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    throw new DataNotFoundException("No data get form database");
+                }
+                List<Word> wordList =new List<Word>();
+                while (reader.Read())
+                {
+                    Word word =new Word();
+                    word.Id = reader.GetInt32(0);
+                    word.Content = reader.GetString(1);
+                    wordList.Add(word);
+                }
+                return wordList;
+                
+            }
+            catch(Exception)
+            {
+                throw;
+            }
+
+        }
+
+        public bool UpdateWord(Word word)
+        {
+            string updateWordString = "UPDATE random_words SET word=@word WHERE id =@id ";
+            using var connection  =  new NpgsqlConnection(_ConnectionString);
+            NpgsqlCommand command  =  new NpgsqlCommand(updateWordString,connection);
+            try
+            {
+                connection.Open();
+                command.Parameters.AddWithValue("@id",word.Id);
+                command.Parameters.AddWithValue("@word",word.Content);
+                int rowsAffected = command.ExecuteNonQuery();
+                return rowsAffected>0;
+                
+            }
+            catch(Exception)
+            {
+                throw;
             }
         }
-        public void DeleteWord(string word)
+        public bool DeleteWord(Word word)
         {
-            if(_randomWords.Contains(word))
+            string updateWordString = "DELETE random_words WHERE id =@id ";
+            using var connection  =  new NpgsqlConnection(_ConnectionString);
+            NpgsqlCommand command  =  new NpgsqlCommand(updateWordString,connection);
+            try
             {
-                _randomWords.Remove(word); 
+                connection.Open();
+                command.Parameters.AddWithValue("@id",word.Id);
+                int rowsAffected = command.ExecuteNonQuery();
+                return rowsAffected>0;
+            }
+            catch(Exception)
+            {
+                throw;
             }
         }
 
-        public string GetRandomWord()
-        {   
-            int index = _random.Next(_randomWords.Count);
-            return _randomWords[index];
-        }
     }
 }

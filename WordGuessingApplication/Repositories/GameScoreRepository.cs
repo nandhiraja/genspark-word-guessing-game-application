@@ -1,0 +1,126 @@
+using WordGuessingApplication.Models;
+using Npgsql;
+namespace WordGuessingApplication.Repositories
+{
+    public class GameScoreRepository
+    {
+        private string _ConnectionString;
+        public GameScoreRepository()
+        {
+            _ConnectionString ="Host=localhost;Port=5432;Database=wordGameDb;Username=nandhiraja;Password=";
+        }
+
+          public bool AddGameSession(GameSession session)
+        {
+            string insertString = "INSERT INTO scores VALUES (@playerId,@status,@userScore)";
+            using var connection =  new NpgsqlConnection(_ConnectionString);
+            using var command = new NpgsqlCommand(insertString,connection);
+
+            try
+            {
+                connection.Open();
+                command.Parameters.AddWithValue("@playerId",session.playerId);
+                command.Parameters.AddWithValue("@status",session.Status);
+                command.Parameters.AddWithValue("@userScore",session.UserScore);
+
+                int rowsAffected =  command.ExecuteNonQuery();
+                return rowsAffected > 0;
+
+            }
+            catch(Exception)
+            {   
+                Console.WriteLine("Unable to game unable to save");
+                throw;
+            }
+
+        }
+
+
+        public List<GameSession>? GetGameSession(string userId)
+        {
+            string getString = "SELECT * FROM scores WHERE user_id = @user_id";
+            using var connection =  new NpgsqlConnection(_ConnectionString);
+            using var command  =new NpgsqlCommand(getString,connection);
+
+            try
+            {
+                connection.Open();
+                command.Parameters.AddWithValue("@user_id",userId);
+                NpgsqlDataReader reader = command.ExecuteReader();
+                if (!reader.HasRows)
+                {
+                    return null;
+                }
+                List<GameSession> userGames = new List<GameSession>();
+                while (reader.Read())
+                {
+                    GameSession userGame = new GameSession();
+
+                    userGame.sessionId =  reader.GetInt32(0);
+                    userGame.playerId = reader.GetInt32(1);
+                    userGame.Status = reader.GetString(2);
+                    userGame.UserScore = reader.GetInt32(3);
+                    userGame.TimeStamp = reader.GetDateTime(4);
+
+                    userGames.Add(userGame);
+                }
+                return userGames;
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Unable to get the  User game");
+                throw;
+            }     
+        }
+
+
+        public bool UpdateGameSession(GameSession session)
+        {
+            string updateString = "UPDATE INTO scores SET score = @score ,status=@status WHERE session_id = @id";
+            using var connection =  new NpgsqlConnection(_ConnectionString);
+            using var command = new NpgsqlCommand(updateString,connection);
+
+            try
+            {
+                connection.Open();
+                command.Parameters.AddWithValue("@id",session.sessionId);
+                command.Parameters.AddWithValue("@score",session.UserScore);
+                command.Parameters.AddWithValue("@status",session.Status);
+
+                int rowsAffected =  command.ExecuteNonQuery();
+                return rowsAffected > 0;
+
+            }
+            catch(Exception)
+            {   
+                Console.WriteLine("Unable to update a score");
+                throw;
+            }
+
+        }
+
+        public bool DeleteGameSession(GameSession session)
+        {
+            string insertString = "DELETE FROM scores WHERE session_id =@id";
+            using var connection =  new NpgsqlConnection(_ConnectionString);
+            using var command = new NpgsqlCommand(insertString,connection);
+
+            try
+            {
+                connection.Open();
+                command.Parameters.AddWithValue("@id",session.sessionId);
+                int rowsAffected =  command.ExecuteNonQuery();
+                return rowsAffected > 0;
+
+            }
+            catch(Exception)
+            {   
+                Console.WriteLine("Unable to delete a user");
+                throw;
+            }
+
+        }
+    }
+}
+
+    
