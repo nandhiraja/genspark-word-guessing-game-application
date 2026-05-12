@@ -12,3 +12,9 @@
 /Users/nandhiraja/Presidio-Internship/gitSpace/genspark-word-guessing-game-application/WordGuessingApplication/obj/Debug/net10.0/WordGuessingApplication.pdb
 /Users/nandhiraja/Presidio-Internship/gitSpace/genspark-word-guessing-game-application/WordGuessingApplication/obj/Debug/net10.0/WordGuessingApplication.genruntimeconfig.cache
 /Users/nandhiraja/Presidio-Internship/gitSpace/genspark-word-guessing-game-application/WordGuessingApplication/obj/Debug/net10.0/ref/WordGuessingApplication.dll
+/Users/nandhiraja/Presidio-Internship/gitSpace/genspark-word-guessing-game-application/WordGuessingApplication/obj/Debug/net10.0/WordGuessingApplication.sourcelink.json
+/Users/nandhiraja/Presidio-Internship/gitSpace/genspark-word-guessing-game-application/WordGuessingApplication/bin/Debug/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/Users/nandhiraja/Presidio-Internship/gitSpace/genspark-word-guessing-game-application/WordGuessingApplication/bin/Debug/net10.0/Microsoft.Extensions.Logging.Abstractions.dll
+/Users/nandhiraja/Presidio-Internship/gitSpace/genspark-word-guessing-game-application/WordGuessingApplication/bin/Debug/net10.0/Npgsql.dll
+/Users/nandhiraja/Presidio-Internship/gitSpace/genspark-word-guessing-game-application/WordGuessingApplication/obj/Debug/net10.0/WordGuessingApplication.csproj.AssemblyReference.cache
+/Users/nandhiraja/Presidio-Internship/gitSpace/genspark-word-guessing-game-application/WordGuessingApplication/obj/Debug/net10.0/WordGues.E1E87F57.Up2Date
