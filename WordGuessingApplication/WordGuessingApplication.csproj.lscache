@@ -58,6 +58,9 @@ Exceptions/
  DataNotFoundException.cs
  InvalidGuessException.cs
  InvalidUserInputException.cs
+Interfaces/
+ IGameServiceRepositry.cs
+ IUserRepository.cs
 Models/
  GameSession.cs
  User.cs
@@ -76,7 +79,6 @@ Services/
  UserService.cs
 Utils/
  FeedbackGenerator.cs
- Game.cs
  GuessValidator.cs
 
 [metadataReferences]

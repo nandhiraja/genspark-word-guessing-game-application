@@ -83,7 +83,7 @@ namespace WordGuessingApplication
                                     }
                                 }
                                 else if (gameOption == "2")
-                                   _HandlePastGameHistorry(currentUser);
+                                   _HandlePastGameHistory(currentUser);
 
                                 else if (gameOption == "3")
                                     break;
@@ -116,6 +116,10 @@ namespace WordGuessingApplication
 
         // Support functions
 
+        /// <summary>
+        /// Handle the Initial new user registration
+        /// </summary>
+        /// <exception cref="Exception"></exception>
         private void _HandleUserRegistration()
         {   
             Console.Write("Please Enter full Name : ");
@@ -150,6 +154,12 @@ namespace WordGuessingApplication
              catch(Exception) {throw;}
 
         }
+
+        /// <summary>
+        /// Handle user Login 
+        /// </summary>
+        /// <returns>User</returns>
+        /// <exception cref="Exception"></exception>
         private User _HandleUserLogin()
         {      
               
@@ -174,7 +184,11 @@ namespace WordGuessingApplication
             }
 
         } 
-
+        /// <summary>
+        /// Handle feedback [hint] print in console
+        /// </summary>
+        /// <param name="feedback"></param>
+        /// <param name="playerGuess"></param>
         private void _HandlePrintFeedBack(string feedback, string playerGuess )
         {
                 Console.ForegroundColor = ConsoleColor.Blue;
@@ -202,7 +216,11 @@ namespace WordGuessingApplication
             
         }
 
-        private void _HandlePastGameHistorry(User user)
+        /// <summary>
+        /// It will handle the all past games session played by user
+        /// </summary>
+        /// <param name="user"></param>
+        private void _HandlePastGameHistory(User user)
         {
             List<GameSession> games = _gameService.GetUserPastGame(user);
             int gamesCount = games.Count ;
@@ -228,6 +246,11 @@ namespace WordGuessingApplication
 
             }
         }
+
+        /// <summary>
+        /// Print a Game session in console
+        /// </summary>
+        /// <param name="game"></param>
         private void _PrintGame(GameSession game)
         {   
             if(game.Status == "Win")
@@ -247,6 +270,10 @@ namespace WordGuessingApplication
             Console.ResetColor();
 
         }
+        /// <summary>
+        /// It help's to summarize of all game played by a user
+        /// </summary>
+        /// <param name="games"></param>
           private void _HandleMatchSummary(List<GameSession> games)
         {
 

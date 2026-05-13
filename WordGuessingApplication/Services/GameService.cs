@@ -52,6 +52,11 @@ namespace WordGuessingApplication.Services
             _userGuessedWord="";
             _systemPickedWord = _GetNewWord();
         }
+        /// <summary>
+        /// This function is used to Check user guess is correct or not
+        /// </summary>
+        /// <param name="word"></param>
+        /// <returns>Bool</returns>
 
         public bool CheckUserGuess(string word)
         {
@@ -97,6 +102,11 @@ namespace WordGuessingApplication.Services
                 return _sessionUserMessage[6-_userGuessAttempt];
             }
         }
+
+        /// <summary>
+        /// Generate the feedback based on user guess and system picked word
+        /// </summary>
+        /// <returns>string</returns>
         public string FeedBack()
         {
             return _feedbackGenerator.GenerateFeedback(_systemPickedWord,_userGuessedWord);
@@ -138,7 +148,7 @@ namespace WordGuessingApplication.Services
             Word randomWord;
             int systemWordCount = _preDefinedWords.Count;    // get the lenght of lenght of pre-defined words
             
-            for (int itr=0; itr<1000;itr++)
+            for (int itr=0; itr<1000;itr++) // set limit of max 1000 random guess
             {
                 int index =_random.Next(systemWordCount);
                 randomWord = _preDefinedWords[index];   // get the random value

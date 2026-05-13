@@ -6,6 +6,16 @@ namespace WordGuessingApplication.Utils
     // Validates user input to ensure it meets game requirements
     internal class GuessValidator
     {
+        /// <summary>
+        /// Check the user Guess word is under valid condition
+        /// - non empty
+        /// - less than 5 characters
+        /// - greater than 5 characters
+        /// - contain only alphabets
+        /// </summary>
+        /// <param name="userInput"></param>
+        /// <returns>BOOL - based on validation </returns>
+        /// <exception cref="InvalidGuessException"></exception>
         public bool Validate(string userInput)
         {   
             if (string.IsNullOrWhiteSpace(userInput))

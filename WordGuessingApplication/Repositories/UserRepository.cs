@@ -10,7 +10,11 @@ namespace WordGuessingApplication.Repositories
         {
             _ConnectionString ="Host=localhost;Port=5432;Database=wordGameDb;Username=nandhiraja;Password=";
         }
-
+        /// <summary>
+        /// Add new user to DataBase
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns>(True or False) based on insertion</returns>
         public bool Add(User user)
         {
             string insertString = "INSERT INTO users (name,email,password) VALUES (@name,@email,@password)";
@@ -36,7 +40,11 @@ namespace WordGuessingApplication.Repositories
 
         }
 
-
+        /// <summary>
+        /// This function help to get the user from DB based on user email id
+        /// </summary>
+        /// <param name="email">registerd email id</param>
+        /// <returns>Null or User</returns>
         public User? GetUser(string email) 
         {
             string getString = "SELECT * FROM users WHERE email = @email";
@@ -69,7 +77,11 @@ namespace WordGuessingApplication.Repositories
             }     
         }
 
-
+        /// <summary>
+        /// This function used to update the existing user in DB
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns>(true or false) based on update status</returns>
         public bool UpdateUser(User user)
         {
             string updateString = "UPDATE INTO users SET name = @name ,password=@password";
@@ -93,6 +105,11 @@ namespace WordGuessingApplication.Repositories
             }
 
         }
+        /// <summary>
+        /// This function help to delete the existing user in DB
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns>(True or False) based on deletion status</returns>
 
         public bool DeleteUser(User user)
         {

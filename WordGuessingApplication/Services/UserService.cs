@@ -34,7 +34,13 @@ namespace WordGuessingApplication.Services
             return true;
             
         }
-
+        /// <summary>
+        /// This function help to process Login 
+        /// </summary>
+        /// <param name="email"></param>
+        /// <param name="password"></param>
+        /// <returns>User</returns>
+        /// <exception cref="InvalidUserInputException"></exception>
         public User LoginUser(string email,string password)
         {
             if (!_validateEmail(email))
@@ -93,7 +99,11 @@ namespace WordGuessingApplication.Services
                 throw new Exception($"{field} Field not found");
             }
         }
-
+        /// <summary>
+        /// Validate the user Email in correct  format or not
+        /// </summary>
+        /// <param name="email"></param>
+        /// <returns>bool - based on email structure</returns>
         private bool _validateEmail(string email)
         {
             string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";

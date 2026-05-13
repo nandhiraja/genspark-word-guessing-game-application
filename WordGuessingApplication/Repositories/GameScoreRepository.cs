@@ -10,7 +10,11 @@ namespace WordGuessingApplication.Repositories
         {
             _ConnectionString ="Host=localhost;Port=5432;Database=wordGameDb;Username=nandhiraja;Password=";
         }
-
+        /// <summary>
+        /// This function is used to add new games Session in DB
+        /// </summary>
+        /// <param name="session"></param>
+        /// <returns>bool -   based on insertion status</returns>
           public bool AddGameSession(GameSession session)
         {
             string insertString = "INSERT INTO scores (player_id,status,score) VALUES (@playerId,@status,@userScore)";
@@ -36,7 +40,11 @@ namespace WordGuessingApplication.Repositories
 
         }
 
-
+        /// <summary>
+        /// This function is used to get all the game session of particular user
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <returns>list of game session played by user</returns>
         public List<GameSession>? GetGameSession(int userId)
         {
             string getString = "SELECT * FROM scores WHERE player_id = @user_id";
@@ -74,7 +82,11 @@ namespace WordGuessingApplication.Repositories
             }     
         }
 
-
+        /// <summary>
+        /// update the game session  [ score and status ] only
+        /// </summary>
+        /// <param name="session"></param>
+        /// <returns>Bool -  based on updation</returns>
         public bool UpdateGameSession(GameSession session)
         {
             string updateString = "UPDATE INTO scores SET score = @score ,status=@status WHERE session_id = @id";
@@ -99,7 +111,11 @@ namespace WordGuessingApplication.Repositories
             }
 
         }
-
+        /// <summary>
+        /// Delete the particular game session
+        /// </summary>
+        /// <param name="session"></param>
+        /// <returns>Bool - based on deletion status</returns>
         public bool DeleteGameSession(GameSession session)
         {
             string insertString = "DELETE FROM scores WHERE session_id =@id";
