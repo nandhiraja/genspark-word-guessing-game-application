@@ -66,13 +66,17 @@ namespace WordGuessingApplication.Services
                         _userGuessedWordsList.Add(_systemPickedWord);
                         return true;
                     }
-                    else
+                    else{
+                        _userGuessAttempt--;
+
                         if (_userGuessAttempt == 0)
                         {
                             _EndCurrentSession();
                             return true;
                         }
-                        return false;
+                    
+                    return false;
+                    }
                 }
                 else
                     return false;       
@@ -97,6 +101,16 @@ namespace WordGuessingApplication.Services
         {
             return _feedbackGenerator.GenerateFeedback(_systemPickedWord,_userGuessedWord);
         }
+
+        public List<GameSession> GetUserPastGame(User user)
+        {
+            List<GameSession>? userGames = _gameScoreRepository.GetGameSession(user.Id);
+            if (userGames == null)
+            {
+                return new List<GameSession>();
+            }
+            return userGames;
+        }
         private void _EndCurrentSession()
         {
             GameSession gameSession = new GameSession();
@@ -112,7 +126,7 @@ namespace WordGuessingApplication.Services
 
             bool status = _gameScoreRepository.AddGameSession(gameSession);
             if (status)
-                 Console.WriteLine("GameSaved"); 
+                 Console.WriteLine("Game Saved"); 
             else
                 Console.WriteLine("Unalbe to SaveGame");
         }
@@ -134,7 +148,7 @@ namespace WordGuessingApplication.Services
                     return randomWord.Content;
                 }
             }
-            throw new Exception("Now new string found");
+            throw new Exception("No new word found");
         }
     }
 } 
