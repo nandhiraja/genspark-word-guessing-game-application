@@ -1,8 +1,9 @@
 using WordGuessingApplication.Models;
 using Npgsql;
+using WordGuessingApplication.Interfaces;
 namespace WordGuessingApplication.Repositories
 {
-    public class UserRepository
+    public class UserRepository:IUserRepository
     {
         private string _ConnectionString;
         public UserRepository()
@@ -12,7 +13,7 @@ namespace WordGuessingApplication.Repositories
 
         public bool Add(User user)
         {
-            string insertString = "INSERT INTO users VALUES (@name,@email,@password)";
+            string insertString = "INSERT INTO users (name,email,password) VALUES (@name,@email,@password)";
             using var connection =  new NpgsqlConnection(_ConnectionString);
             using var command = new NpgsqlCommand(insertString,connection);
 

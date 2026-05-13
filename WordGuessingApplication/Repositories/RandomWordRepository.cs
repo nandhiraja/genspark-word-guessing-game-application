@@ -1,9 +1,7 @@
 using Npgsql;
 using WordGuessingApplication.Exceptions;
 using WordGuessingApplication.Models;
-{
-    
-}
+
 namespace WordGuessingApplication
 
 {
@@ -49,7 +47,7 @@ namespace WordGuessingApplication
             {
                 connection.Open();
                 NpgsqlDataReader reader = command.ExecuteReader();
-                if (reader.HasRows)
+                if (!reader.HasRows)
                 {
                     throw new DataNotFoundException("No data get form database");
                 }

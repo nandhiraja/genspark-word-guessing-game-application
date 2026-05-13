@@ -1,8 +1,9 @@
 using WordGuessingApplication.Models;
 using Npgsql;
+using WordGuessingApplication.Interfaces;
 namespace WordGuessingApplication.Repositories
 {
-    public class GameScoreRepository
+    public class GameScoreRepository:IGameServiceRepository
     {
         private string _ConnectionString;
         public GameScoreRepository()
@@ -12,7 +13,7 @@ namespace WordGuessingApplication.Repositories
 
           public bool AddGameSession(GameSession session)
         {
-            string insertString = "INSERT INTO scores VALUES (@playerId,@status,@userScore)";
+            string insertString = "INSERT INTO scores (player_id,status,score) VALUES (@playerId,@status,@userScore)";
             using var connection =  new NpgsqlConnection(_ConnectionString);
             using var command = new NpgsqlCommand(insertString,connection);
 
@@ -36,9 +37,9 @@ namespace WordGuessingApplication.Repositories
         }
 
 
-        public List<GameSession>? GetGameSession(string userId)
+        public List<GameSession>? GetGameSession(int userId)
         {
-            string getString = "SELECT * FROM scores WHERE user_id = @user_id";
+            string getString = "SELECT * FROM scores WHERE player_id = @user_id";
             using var connection =  new NpgsqlConnection(_ConnectionString);
             using var command  =new NpgsqlCommand(getString,connection);
 
